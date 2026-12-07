@@ -11,4 +11,12 @@ public class PageTest {
 
         assertEquals(5, page.getPageID());
     }
+
+    @Test
+    void shouldHaveCorrectPageSize() {
+
+    Page page = new Page(0);
+
+    assertEquals(4096, page.getData().length);
+}
 }
