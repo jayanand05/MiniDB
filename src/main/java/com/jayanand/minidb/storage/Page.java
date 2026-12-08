@@ -10,7 +10,7 @@ public class Page {
     private boolean dirty;
 
     public Page(int pageID) {
-        if(pageID > 0) {
+        if(pageID < 0) {
             throw new IllegalArgumentException("pageID can't be negative");
         }
         this.pageID = pageID;
@@ -26,7 +26,7 @@ public class Page {
         return data.clone();
     }
 
-    public boolean getDirty(){
+    public boolean isDirty(){
         return dirty;
     }
 
