@@ -64,4 +64,15 @@ public class PageTest {
 
         assertFalse(page.isDirty());
     }
+
+    @Test 
+    void shouldProtectInternalData() {
+        Page page = new Page(0);
+        page.writeInt(0, 27);
+
+        byte[] externalData = page.getData();
+        externalData[3] = 25;
+
+        assertEquals(27, page.readInt(0));
+    }
 }
