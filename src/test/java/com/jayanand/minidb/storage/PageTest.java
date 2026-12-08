@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PageTest {
     
-    @Test 
+    @Test  
     void shouldCreatePageWithCorrectId() {
         Page page = new Page(5);
 
@@ -15,8 +15,53 @@ public class PageTest {
     @Test
     void shouldHaveCorrectPageSize() {
 
-    Page page = new Page(0);
+        Page page = new Page(0);
 
-    assertEquals(4096, page.getData().length);
-}
+        assertEquals(4096, page.getData().length);
+    }
+
+    @Test 
+    void shouldRejectNegativePageId() {
+
+        assertThrows(IllegalArgumentException.class, () -> new Page(-1));
+    }
+
+    @Test 
+    void shouldReadAndWriteInteger() {
+        //Arrange
+        Page page = new Page(0);
+
+        //Act
+        page.writeInt(0, 27);
+
+        //Assert
+        assertEquals(27, page.readInt(0));
+
+    }
+
+    @Test 
+    void shouldStartClean() {
+        Page page = new Page(0);
+
+        assertFalse(page.isDirty());
+    }
+
+      @Test 
+    void shouldBecomeDirtyAfterWrite() {
+        Page page = new Page(0);
+
+        page.writeInt(0, 27);
+
+        assertTrue(page.isDirty());
+    }
+
+    @Test 
+    void shouldBecomeCleanAfterMarkClean() {
+        Page page = new Page(0);
+
+        page.writeInt(0, 27);
+        page.markClean();
+
+        assertFalse(page.isDirty());
+    }
 }
